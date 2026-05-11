@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editor HTML/CSS por codigos</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-grid">
+        <div>
+          <p class="eyebrow">1 Bachillerato - HTML + CSS</p>
+          <h1>Editor de actividades web</h1>
+          <p class="intro">Entrad con un codigo, editad el HTML y el CSS, mirad la vista previa y superad las comprobaciones.</p>
+        </div>
+        <div class="header-card" aria-label="Resumen de la dinamica">
+          <strong>Sin instalacion</strong>
+          <span>Funciona abriendo index.html en el navegador.</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container app-shell">
+      <section id="login-screen" class="screen panel" aria-labelledby="login-title">
+        <h2 id="login-title">Entrar en una actividad</h2>
+        <p>Escribid el codigo de actividad que os ha dado el profesor. Ejemplo: <strong>G01-K7M2Q9</strong>.</p>
+        <form id="code-form" class="form-grid">
+          <div class="field">
+            <label for="activity-code">Codigo</label>
+            <input id="activity-code" name="activity-code" type="text" autocomplete="off" spellcheck="false" placeholder="G01-K7M2Q9" required>
+          </div>
+          <button class="button primary" type="submit">Abrir actividad</button>
+        </form>
+        <p id="login-message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="workspace-screen" class="screen hidden" aria-labelledby="exercise-title">
+        <div class="panel">
+          <div class="topline">
+            <div>
+              <p class="eyebrow" id="exercise-code-label"></p>
+              <h2 id="exercise-title"></h2>
+            </div>
+            <div class="button-row compact-row">
+              <button id="change-code" class="button compact" type="button">Cambiar codigo</button>
+              <button id="open-help" class="button compact" type="button">Ayuda</button>
+            </div>
+          </div>
+
+          <div class="progress-wrap" aria-label="Progreso de la actividad">
+            <div class="progress-info">
+              <span id="progress-text">0 de 0 comprobaciones superadas</span>
+              <strong id="progress-percent">0%</strong>
+            </div>
+            <div class="progress-bar" aria-hidden="true"><span id="progress-fill"></span></div>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <aside class="panel instructions-panel" aria-labelledby="goal-title">
+            <p class="eyebrow">Encargo</p>
+            <h3 id="goal-title">Que hay que conseguir</h3>
+            <p id="exercise-goal" class="goal-text"></p>
+            <ol id="requirements-list" class="requirements-list"></ol>
+
+            <details class="tips-box">
+              <summary>Pistas</summary>
+              <ul id="tips-list"></ul>
+            </details>
+
+            <div id="result-box" class="result-box" aria-live="polite"></div>
+          </aside>
+
+          <section class="panel editor-panel" aria-labelledby="editor-title">
+            <div class="topline editor-heading">
+              <div>
+                <p class="eyebrow">Editor</p>
+                <h3 id="editor-title">Codigo de la pagina</h3>
+              </div>
+              <div class="button-row compact-row">
+                <button id="save-draft" class="button compact" type="button">Guardar</button>
+                <button id="reset-code" class="button compact danger" type="button">Reiniciar</button>
+              </div>
+            </div>
+
+            <div class="editor-tabs" role="tablist" aria-label="Archivos editables">
+              <button id="html-tab" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="html-editor-wrap">HTML</button>
+              <button id="css-tab" class="tab" type="button" role="tab" aria-selected="false" aria-controls="css-editor-wrap">CSS</button>
+            </div>
+
+            <div id="html-editor-wrap" class="editor-wrap">
+              <label for="html-editor">HTML</label>
+              <textarea id="html-editor" spellcheck="false"></textarea>
+            </div>
+
+            <div id="css-editor-wrap" class="editor-wrap hidden">
+              <label for="css-editor">CSS</label>
+              <textarea id="css-editor" spellcheck="false"></textarea>
+            </div>
+
+            <div class="button-row editor-actions">
+              <button id="update-preview" class="button" type="button">Actualizar vista previa</button>
+              <button id="run-checks" class="button success" type="button">Comprobar</button>
+            </div>
+          </section>
+
+          <section class="panel preview-panel" aria-labelledby="preview-title">
+            <div class="topline preview-heading">
+              <div>
+                <p class="eyebrow">Resultado</p>
+                <h3 id="preview-title">Vista previa</h3>
+              </div>
+              <span id="saved-status" class="meta">Sin guardar</span>
+            </div>
+            <iframe id="preview-frame" title="Vista previa de la pagina editada" sandbox="allow-same-origin"></iframe>
+          </section>
+
+          <section class="panel checks-panel" aria-labelledby="checks-title">
+            <div class="topline">
+              <div>
+                <p class="eyebrow">Correccion automatica</p>
+                <h3 id="checks-title">Comprobaciones</h3>
+              </div>
+              <button id="copy-summary" class="button compact" type="button">Copiar resumen</button>
+            </div>
+            <ul id="checks-list" class="checks-list"></ul>
+          </section>
+        </div>
+
+        <section id="completion-panel" class="panel final-panel hidden" aria-labelledby="completion-title">
+          <p class="eyebrow">Entrega</p>
+          <h2 id="completion-title">Actividad superada</h2>
+          <dl class="summary-list">
+            <div><dt>Codigo</dt><dd id="final-code-label"></dd></div>
+            <div><dt>Comprobaciones</dt><dd id="final-checks"></dd></div>
+            <div><dt>Ultima comprobacion</dt><dd id="final-time"></dd></div>
+            <div><dt>Codigo de entrega</dt><dd id="final-delivery-code" class="final-code"></dd></div>
+          </dl>
+          <div class="button-row">
+            <button id="export-json" class="button primary" type="button">Exportar JSON</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="teacher-screen" class="screen hidden" aria-labelledby="teacher-title">
+        <div class="panel">
+          <div class="topline">
+            <div>
+              <p class="eyebrow">Modo profesor</p>
+              <h2 id="teacher-title">Clave de actividades</h2>
+            </div>
+            <button id="teacher-exit" class="button compact" type="button">Salir</button>
+          </div>
+          <p class="warning">En una web estatica el alumnado puede inspeccionar los datos. Usa este modo como ayuda docente, no como sistema seguro.</p>
+          <div class="button-row">
+            <button id="copy-teacher-key" class="button primary" type="button">Copiar clave</button>
+            <button id="clear-storage" class="button danger" type="button">Borrar progreso local</button>
+          </div>
+        </div>
+        <section class="panel" aria-labelledby="teacher-list-title">
+          <h2 id="teacher-list-title">Actividades disponibles</h2>
+          <div id="teacher-content" class="teacher-content"></div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="help-dialog">
+      <form method="dialog" class="dialog-box">
+        <h2>Como trabajar</h2>
+        <ol>
+          <li>Lee el encargo y los requisitos.</li>
+          <li>Edita el HTML o el CSS.</li>
+          <li>Actualiza la vista previa.</li>
+          <li>Pulsa comprobar y corrige lo que falle.</li>
+          <li>Cuando todo este correcto, copia el codigo de entrega.</li>
+        </ol>
+        <button class="button primary" value="close">Cerrar</button>
+      </form>
+    </dialog>
+
+    <script src="exercises.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
